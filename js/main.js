@@ -99,6 +99,12 @@
     });
     let pointerInside = false;
     let focusInside = false;
+    // No desplazar un contenedor con scroll-snap fuera de la pantalla.
+    // Algunos navegadores móviles llevan la página hasta él al animarlo.
+    const isCarouselVisible = () => {
+      const bounds = brandsCarousel.getBoundingClientRect();
+      return bounds.top < window.innerHeight && bounds.bottom > 0;
+    };
 
     if (rotationToggle && manuallyPaused) {
       rotationToggle.setAttribute('aria-pressed', 'true');
@@ -107,7 +113,7 @@
     }
 
     const advanceBrand = () => {
-      if (manuallyPaused || pointerInside || focusInside || document.hidden) return;
+      if (manuallyPaused || pointerInside || focusInside || document.hidden || !isCarouselVisible()) return;
       const firstCard = brandsTrack?.firstElementChild;
       if (!firstCard) return;
 
