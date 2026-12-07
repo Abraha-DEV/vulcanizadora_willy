@@ -56,6 +56,30 @@
     });
   }
 
+  // El contenido sigue visible sin JavaScript o si se prefiere reducir movimiento.
+  const revealMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !revealMotion.matches) {
+    const concepts = [...document.querySelectorAll('#nosotros .about-intro, #nosotros .purpose-card, #nosotros .about-values > h3, #nosotros .values-grid li')];
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+    concepts.forEach((concept) => {
+      concept.classList.add('scroll-concept');
+      revealObserver.observe(concept);
+    });
+    revealMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        revealObserver.disconnect();
+        concepts.forEach((concept) => concept.classList.add('is-revealed'));
+      }
+    });
+  }
+
   const year = document.querySelector('#current-year');
   if (year) year.textContent = new Date().getFullYear();
 
