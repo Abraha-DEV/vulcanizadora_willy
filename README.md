@@ -61,3 +61,14 @@ Después visita <http://localhost:8000>. Detén el servidor con `Ctrl+C`.
 4. Pulsa **Deploy site**. Netlify publicará una URL de prueba; los siguientes `git push` a `main` activarán nuevos despliegues.
 
 No se ha configurado un dominio ni publicado el sitio.
+
+## Actualización de contactos y servicios
+
+- Lic. Raquel Zavala: **833 365 5601**.
+- Ing. Abraham Martínez: **833 168 6078**.
+- Servicio móvil: **24 horas**, con cobertura y disponibilidad consultadas por ubicación.
+- El horario del taller se conserva separado del servicio móvil. Las filas de `.hours-list` contienen los horarios visibles y los atributos `data-days`, `data-opens`, `data-closes` usados por el indicador. Mantén también los datos estructurados de `#business-data` sincronizados al cambiar horarios.
+- Las empresas atendidas se muestran en `#empresas` con sus logotipos proporcionados por el negocio. Consulta `img/README.md` para agregarlos.
+- No se han añadido testimonios ficticios, precios ni métodos de pago no confirmados.
+- Al definir el dominio, configura la URL canónica, `og:url` y la URL absoluta de `og:image`. No se incluye un dominio de ejemplo en producción.
+- Los días festivos no tienen excepciones configuradas; confirmar la atención directamente con el negocio.

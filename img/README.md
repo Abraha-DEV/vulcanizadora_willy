@@ -1,18 +1,15 @@
 # Imágenes
 
-La fotografía `Taller Willy.jpeg` se usa en el hero y en la galería; `Willy.jpeg` y `Payloder.jpeg` se muestran en la galería. Los logotipos de marcas se usan en el carrusel:
+Se conservan las fotografías originales del negocio. La página utiliza copias WebP optimizadas:
 
-- `brigstone.jpeg`: logotipo de Bridgestone.
-- `Continental.png`: logotipo de Continental.
-- `Firestone.png`: logotipo de Firestone.
-- `Michelin.png`: logotipo de Michelin.
-- `Tornel.jpeg`: logotipo de Tornel.
-- `Toyo.jpeg`: logotipo de Toyo Tires.
+- `taller-800.webp` y `taller-1600.webp`: fotografía principal adaptada a celular y escritorio; la versión pequeña también se usa en la galería.
+- `payloader-800.webp` y `willy-800.webp`: fotografías de la galería con carga diferida.
+- `Logo grua.jpeg`: identidad del negocio y favicon.
+- `brigstone.jpeg`, `Continental.png`, `Firestone.png`, `Michelin.png`, `Tornel.jpeg` y `Toyo.jpeg`: marcas de llantas.
+- `Grua.png`: recurso original conservado, actualmente no mostrado.
 
-Los SVG siguientes son recursos de muestra que ya no se muestran en la página; pueden conservarse como referencias visuales:
+## Empresas atendidas
 
-- `muestra-taller.svg`: gráfico industrial de muestra.
-- `muestra-llanta.svg`: gráfico de una llanta de muestra.
-- `muestra-camion.svg`: gráfico de un camión de muestra.
+La sección `#empresas` relaciona las doce empresas con los archivos originales `LOGO` proporcionados por el negocio. Rodamientos Orientales sustituye a INGUANZO y utiliza `RD ORIENTALES LOGO.png`. Los logotipos mantienen su proporción, se cargan de forma diferida y acompañan al nombre visible de cada empresa.
 
-Si cambias la foto del taller, actualiza los `src` en `index.html`, el `background` de `.hero-image` en `css/styles.css` y `og:image` en `index.html`. La foto actual mide 2384 × 1792 píxeles.
+CICSA utiliza `CICSA LOGO.png`. Las tarjetas permiten abrir el logotipo en un diálogo, cerrarlo con el botón, Escape o al pulsar fuera. Sin JavaScript, el enlace abre la imagen original.

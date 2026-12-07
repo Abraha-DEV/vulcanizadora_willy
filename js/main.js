@@ -21,7 +21,7 @@
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         closeMenu();
         toggle.focus();
       }
@@ -34,6 +34,28 @@
     });
   }
 
+  const logoDialog = document.querySelector('#logo-dialog');
+  if (logoDialog && typeof logoDialog.showModal === 'function') {
+    const previewImage = logoDialog.querySelector('.logo-dialog-image');
+    const previewTitle = logoDialog.querySelector('#logo-dialog-title');
+    document.querySelectorAll('.company-preview').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const name = link.querySelector('.company-name').textContent;
+        previewImage.src = link.href;
+        previewImage.alt = `Logotipo de ${name}`;
+        previewTitle.textContent = name;
+        logoDialog.showModal();
+      });
+    });
+    logoDialog.querySelector('.logo-dialog-close').addEventListener('click', () => logoDialog.close());
+    logoDialog.addEventListener('click', (event) => {
+      const bounds = logoDialog.getBoundingClientRect();
+      if (event.target === logoDialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) logoDialog.close();
+    });
+  }
+
   const year = document.querySelector('#current-year');
   if (year) year.textContent = new Date().getFullYear();
 
@@ -43,6 +65,14 @@
     const rotationToggle = document.querySelector('.carousel-toggle');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let manuallyPaused = reducedMotion.matches;
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        manuallyPaused = true;
+        rotationToggle?.setAttribute('aria-pressed', 'true');
+        rotationToggle?.setAttribute('aria-label', 'Reanudar rotación automática');
+        if (rotationToggle) rotationToggle.textContent = '▶';
+      }
+    });
     let pointerInside = false;
     let focusInside = false;
 
@@ -62,7 +92,7 @@
       const end = brandsCarousel.scrollWidth - brandsCarousel.clientWidth;
       const nextPosition = brandsCarousel.scrollLeft + step;
       brandsCarousel.scrollTo({
-        left: nextPosition >= end - 2 ? 0 : nextPosition,
+        left: brandsCarousel.scrollLeft >= end - 2 ? 0 : Math.min(nextPosition, end),
         behavior: reducedMotion.matches ? 'instant' : 'smooth',
       });
     };
@@ -106,6 +136,12 @@
     });
   }
 
+  const schedule = [...document.querySelectorAll('.hours-list [data-days]')];
+  const timeToMinutes = (value) => {
+    const [hour, minute] = value.split(':').map(Number);
+    return hour * 60 + minute;
+  };
+  const hoursFor = (day) => schedule.find((row) => row.dataset.days.split(' ').includes(day));
   const status = document.querySelector('#business-status');
   if (status) {
     const statusCopy = status.querySelector('.status-copy');
@@ -128,24 +164,26 @@
       }).formatToParts(new Date());
       const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
       const minutes = Number(values.hour) * 60 + Number(values.minute);
-      const opens = values.weekday === 'Sun' ? 9 * 60 : 7 * 60 + 20;
-      const closes = values.weekday === 'Sun' ? 15 * 60 : 18 * 60;
-      const isOpenDay = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].includes(values.weekday);
+      const today = hoursFor(values.weekday);
+      const opens = today ? timeToMinutes(today.dataset.opens) : 0;
+      const closes = today ? timeToMinutes(today.dataset.closes) : 0;
+      const isOpenDay = Boolean(today);
       const isOpen = isOpenDay && minutes >= opens && minutes < closes;
 
       status.classList.toggle('is-open', isOpen);
       status.classList.toggle('is-closed', !isOpen);
-      statusCopy.textContent = isOpen ? 'Abierto' : 'Cerrado';
+      statusCopy.textContent = isOpen ? 'Taller abierto' : 'Taller cerrado';
 
       if (statusDetail) {
         if (isOpen) {
-          statusDetail.textContent = `Cierra a las ${formatTime(closes)}`;
+          statusDetail.textContent = `Cierra a las ${formatTime(closes)} · Móvil 24 h`;
         } else if (minutes < opens) {
-          statusDetail.textContent = `Abre hoy a las ${formatTime(opens)}`;
+          statusDetail.textContent = `Abre hoy a las ${formatTime(opens)} · Móvil 24 h`;
         } else {
-          const nextWeekday = values.weekday === 'Sat' ? 'Sun' : 'Mon';
-          const nextOpening = nextWeekday === 'Sun' ? 9 * 60 : 7 * 60 + 20;
-          statusDetail.textContent = `Abre mañana a las ${formatTime(nextOpening)}`;
+          const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+          const nextWeekday = days[(days.indexOf(values.weekday) + 1) % 7];
+          const nextOpening = timeToMinutes(hoursFor(nextWeekday).dataset.opens);
+          statusDetail.textContent = `Abre mañana a las ${formatTime(nextOpening)} · Móvil 24 h`;
         }
       }
     };
