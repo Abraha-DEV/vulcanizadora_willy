@@ -12,6 +12,6 @@ Se conservan las fotografías originales del negocio. La página utiliza copias 
 
 La sección `#empresas` relaciona las catorce empresas con los archivos originales `LOGO` proporcionados por el negocio. Rodamientos Orientales sustituye a INGUANZO y utiliza `RD ORIENTALES LOGO.png`. Los logotipos mantienen su proporción, se cargan de forma diferida y acompañan al nombre visible de cada empresa.
 
-CICSA utiliza `CICSA LOGO.png`. Las tarjetas permiten abrir el logotipo en un diálogo, cerrarlo con el botón, Escape o al pulsar fuera. Sin JavaScript, el enlace abre la imagen original.
+CICSA utiliza `CICSA LOGO.png`. Grupo Arios utiliza `GRUPO ARIOS LOGO.png` y Gobierno de Ciudad Madero utiliza `GOBIERNO MADERO LOGO.png`.
 
-Grupo Arios utiliza `GRUPO ARIOS LOGO.png` y Gobierno de Ciudad Madero utiliza `GOBIERNO MADERO LOGO.png`, ambos con vista ampliada.
+Los logotipos de empresas y marcas se presentan en cuadrículas estáticas adaptables. No abren ventanas ni se desplazan automáticamente.

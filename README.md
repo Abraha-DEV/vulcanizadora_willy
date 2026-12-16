@@ -1,74 +1,53 @@
 # Vulcanizadora Willy
 
-Landing page estática y responsiva para Vulcanizadora Willy, ubicada en Miramápoli, Ciudad Madero. Está construida con HTML, CSS y JavaScript vanilla; no requiere instalación, backend ni proceso de compilación.
+Página estática para el taller en Ciudad Madero, Tamaulipas. HTML, CSS y JavaScript sin dependencias, backend ni compilación.
 
-## Estructura
-
-```text
-index.html
-css/styles.css
-js/main.js
-img/README.md
-img/Logo grua.jpeg
-img/Taller Willy.jpeg
-img/Willy.jpeg
-img/Payloder.jpeg
-img/brigstone.jpeg
-img/Continental.png
-img/Firestone.png
-img/Michelin.png
-img/Tornel.jpeg
-img/Toyo.jpeg
-```
-
-## Ver localmente en Ubuntu
-
-Abre `index.html` en el navegador, o sirve la carpeta con Python:
+## Ver localmente
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Después visita <http://localhost:8000>. Detén el servidor con `Ctrl+C`.
+Abre <http://localhost:8000>. También puedes abrir `index.html` directamente.
 
-## Antes de publicar
+## Estructura
 
-- Verifica los horarios de atención publicados en la sección `#horarios` de `index.html`.
-- Las fotografías del negocio están en `img/`. Consulta `img/README.md` para identificar cada archivo.
-- El mapa busca el nombre y la dirección del taller en Google Maps; comprueba que el marcador mostrado sea correcto.
-- Si el dominio ya está definido al publicar, actualiza la URL canónica/compartible y `og:image` con una URL absoluta; actualmente no se presupone un dominio.
+- `index.html`: contenido, mensajes de contacto y datos estructurados del negocio.
+- `css/styles.css`: estilos por componente y una capa responsiva por ancho.
+- `js/main.js`: contactos, menú accesible e indicador de apertura.
+- `img/`: fotografías WebP optimizadas, originales y logotipos.
+- `tests/site.test.cjs`: validaciones de recursos, contactos y cálculo de horarios.
 
-## Subir a GitHub
+El recorrido es: inicio → servicio móvil → servicios → empresas → marcas → historia y galería → horarios y ubicación → preguntas → contacto.
 
-1. Crea un repositorio vacío en GitHub (sin README ni archivos iniciales).
-2. En una terminal, desde esta carpeta, ejecuta:
+## Contactos
 
-   ```bash
-   git add index.html css js img README.md
-   git commit -m "Crear landing page de Vulcanizadora Willy"
-   git branch -M main
-   git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-   git push -u origin main
-   ```
+- Cotizaciones y empresas: Lic. Raquel Zavala, **833 365 5601**.
+- Servicio móvil: Ing. Abraham Martínez, **833 168 6078**.
 
-3. Cambia `USUARIO/REPOSITORIO` por el nombre real del repositorio. Si ya existe un remoto, omite `git remote add origin`.
+Los teléfonos principales están en `#business-data`, en `telephone`: primero cotizaciones y después servicio móvil. Los mensajes compartidos están en `#contact-messages`. Los enlaces usan `data-contact` y `data-message`; JavaScript toma los datos de esos bloques. El HTML incluye destinos completos como respaldo sin JavaScript: al cambiar un número o mensaje, actualiza también esos enlaces y cualquier número visible. Las pruebas detectan diferencias.
 
-## Publicar gratis en Netlify
+El botón móvil “Llamar 24 h” inicia una llamada al número de servicio móvil. Todos los enlaces específicos de atención móvil llevan a ese mismo contacto.
 
-1. Inicia sesión en Netlify y elige **Add new site** → **Import an existing project**.
-2. Conecta GitHub y selecciona el repositorio.
-3. Deja el comando de build vacío y establece el directorio de publicación como `.` (raíz del repositorio, donde vive `index.html`).
-4. Pulsa **Deploy site**. Netlify publicará una URL de prueba; los siguientes `git push` a `main` activarán nuevos despliegues.
+## Horarios
 
-No se ha configurado un dominio ni publicado el sitio.
+`#business-data` contiene `openingHoursSpecification`, usado por el indicador en la zona `America/Monterrey`. Admite días sin atención y busca la próxima apertura durante una semana. Mantén la tabla visible de `#horarios` sincronizada con estos datos; sirve también como respaldo sin JavaScript.
 
-## Actualización de contactos y servicios
+Horario confirmado en el contenido existente: lunes a sábado 07:20–18:00 y domingo 09:00–15:00. El servicio móvil se anuncia por separado como disponible las 24 horas, sujeto a consulta de cobertura y disponibilidad. No hay excepciones de festivos configuradas.
 
-- Lic. Raquel Zavala: **833 365 5601**.
-- Ing. Abraham Martínez: **833 168 6078**.
-- Servicio móvil: **24 horas**, con cobertura y disponibilidad consultadas por ubicación.
-- El horario del taller se conserva separado del servicio móvil. Las filas de `.hours-list` contienen los horarios visibles y los atributos `data-days`, `data-opens`, `data-closes` usados por el indicador. Mantén también los datos estructurados de `#business-data` sincronizados al cambiar horarios.
-- Las empresas atendidas se muestran en `#empresas` con sus logotipos proporcionados por el negocio. Consulta `img/README.md` para agregarlos.
-- No se han añadido testimonios ficticios, precios ni métodos de pago no confirmados.
-- Al definir el dominio, configura la URL canónica, `og:url` y la URL absoluta de `og:image`. No se incluye un dominio de ejemplo en producción.
-- Los días festivos no tienen excepciones configuradas; confirmar la atención directamente con el negocio.
+## Verificar
+
+```bash
+node --test tests/site.test.cjs
+node --check js/main.js
+```
+
+Revisa en navegador el menú, contacto, anchos móviles y escritorio, y el marcador de Maps antes de publicar.
+
+## Publicación
+
+En Netlify, importa el repositorio, deja vacío el comando de compilación y usa `.` como directorio de publicación.
+
+Al definir el dominio, añade en `index.html` el enlace canónico y `og:url`, cambia `og:image` por una URL absoluta y añade `url` e imagen absoluta a los datos del negocio. Se conserva una tarjeta social cuadrada acorde con el logotipo actual. No se inventó un dominio ni se publicó el sitio.
+
+El mapa busca “Taller de Multiservicios Willy”; verifica su marcador con el negocio. Se conservaron los logotipos proporcionados y las fotos reales. No se añadieron precios, testimonios ni condiciones comerciales sin confirmar.
